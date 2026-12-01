@@ -450,7 +450,7 @@ section{ padding: 96px 0; }
 /* ---------- Dark band (suppliers / pricing) ---------- */
 .supplier-section{ background: var(--forest); color: var(--paper); }
 .supplier-section .section-head{ border-top-color: rgba(243,241,234,.5); }
-.supplier-section .section-head h2{ color: var(--paper); }
+.supplier-section .section-head h2, .supplier-section .section-head h1{ color: var(--paper); }
 .supplier-section .section-head p{ color: rgba(243,241,234,.72); }
 .supplier-section .eyebrow{ color: rgba(243,241,234,.7) !important; }
 .supplier-section .eyebrow::before{ background: #6FD1A3; }
