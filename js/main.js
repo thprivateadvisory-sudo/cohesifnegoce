@@ -275,6 +275,35 @@ function initCatalogue(produits){
 }
 
 /* ---------- Product detail page ---------- */
+/* ---------- SEO : balises dynamiques des fiches (produit / article) ---------- */
+function setPageSeo({ url, title, description, jsonld }){
+  document.title = title;
+  const setMeta = (sel, attr, val) => {
+    let el = document.head.querySelector(sel);
+    if (!el){
+      el = document.createElement(sel.startsWith('link') ? 'link' : 'meta');
+      const m = sel.match(/\[(\w+(?::\w+)?)="([^"]+)"\]/);
+      if (m) el.setAttribute(m[1], m[2]);
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, val);
+  };
+  setMeta('link[rel="canonical"]', 'href', url);
+  setMeta('meta[property="og:url"]', 'content', url);
+  setMeta('meta[property="og:title"]', 'content', title);
+  if (description){
+    const d = description.length > 160 ? description.slice(0, 157).replace(/\s+\S*$/, '') + '…' : description;
+    setMeta('meta[name="description"]', 'content', d);
+    setMeta('meta[property="og:description"]', 'content', d);
+  }
+  if (jsonld){
+    const sc = document.createElement('script');
+    sc.type = 'application/ld+json';
+    sc.textContent = JSON.stringify(jsonld);
+    document.head.appendChild(sc);
+  }
+}
+
 function initProductDetail(produits){
   const root = document.querySelector('[data-product-detail]');
   if (!root) return;
@@ -283,6 +312,42 @@ function initProductDetail(produits){
   const id = params.get('id');
   const produit = produits.find(p => p.id === id) || produits[0];
   if (!produit) return;
+
+  const pUrl = `https://cohesifnegoce.fr/produit.html?id=${encodeURIComponent(produit.id)}`;
+  setPageSeo({
+    url: pUrl,
+    title: `${produit.nom} — ${produit.categorie} | Cohesif Négoce`,
+    description: produit.description,
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Product',
+          name: produit.nom,
+          sku: produit.id,
+          category: produit.categorie,
+          description: produit.description,
+          brand: { '@type': 'Organization', name: 'Cohesif Négoce' },
+          offers: {
+            '@type': 'Offer',
+            url: pUrl,
+            priceCurrency: 'EUR',
+            price: produit.prixHT,
+            availability: 'https://schema.org/InStock',
+            seller: { '@type': 'Organization', name: 'Cohesif Négoce', url: 'https://cohesifnegoce.fr/' }
+          }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://cohesifnegoce.fr/' },
+            { '@type': 'ListItem', position: 2, name: 'Catalogue', item: 'https://cohesifnegoce.fr/catalogue.html' },
+            { '@type': 'ListItem', position: 3, name: produit.nom, item: pUrl }
+          ]
+        }
+      ]
+    }
+  });
 
   // Breadcrumb
   const crumbCat = document.querySelector('[data-crumb-categorie]');
@@ -535,7 +600,22 @@ function initArticleDetail(articles){
   const article = articles.find(a => a.id === id) || articles[0];
   if (!article) return;
 
-  document.title = `${article.titre} | Cohesif Négoce`;
+  const aUrl = `https://cohesifnegoce.fr/article.html?id=${encodeURIComponent(article.id)}`;
+  setPageSeo({
+    url: aUrl,
+    title: `${article.titre} | Cohesif Négoce`,
+    description: article.extrait,
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.titre,
+      description: article.extrait,
+      datePublished: article.date,
+      mainEntityOfPage: aUrl,
+      author: { '@type': 'Organization', name: 'Cohesif Négoce' },
+      publisher: { '@type': 'Organization', name: 'Cohesif Négoce', url: 'https://cohesifnegoce.fr/' }
+    }
+  });
 
   const crumbCat = document.querySelector('[data-crumb-categorie]');
   const crumbTitre = document.querySelector('[data-crumb-titre]');
