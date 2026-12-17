@@ -23,6 +23,7 @@
 <meta name="twitter:title" content="Actualites & tendances negoce | Cohesif Negoce">
 <meta name="twitter:description" content="Marches et cotations, conseils d'achat, BTP et reglementation : suivez l'actualite du negoce de materiaux avec Cohesif Negoce.">
 <meta name="twitter:image" content="https://cohesifnegoce.fr/img/logo-cohesif-negoce.png">
+  <script src="/cohesif-lien.js" defer></script>
 </head>
 <body>
 
@@ -88,8 +89,9 @@
     <div class="newsletter-block">
       <h3>Recevez nos analyses chaque mois</h3>
       <p>Cotations, conseils d'achat et actualités réglementaires directement dans votre boîte mail.</p>
-      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Inscription confirmée ✓'; this.querySelector('button').disabled=true;">
-        <input type="email" placeholder="vous@exemple.fr" required aria-label="Adresse email">
+      <form class="newsletter-form" action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead" method="POST" onsubmit="event.preventDefault(); var f=this, b=f.querySelector('button'); b.disabled=true; fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0; b.textContent='Inscription confirmée ✓';}).catch(function(){b.disabled=false; alert('L’inscription n’a pas fonctionné. Réessayez dans un instant.');});">
+        <input type="hidden" name="message" value="Inscription à la lettre mensuelle Cohesif Négoce">
+        <input type="email" name="email" placeholder="vous@exemple.fr" required aria-label="Adresse email">
         <button type="submit" class="btn btn-primary">S'inscrire</button>
       </form>
       <p class="newsletter-rgpd">En vous inscrivant, vous acceptez de recevoir nos communications par email. Vos données sont traitées conformément à notre <a href="confidentialite.html" style="color:var(--green); font-weight:700;">politique de confidentialité</a> et vous pouvez vous désinscrire à tout moment.</p>

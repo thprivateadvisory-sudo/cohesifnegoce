@@ -23,6 +23,7 @@
 <meta name="twitter:title" content="Fiche produit | Cohesif Negoce">
 <meta name="twitter:description" content="Fiche produit detaillee Cohesif Negoce : prix HT/TTC, caracteristiques, conditionnement, livraison et fournisseur.">
 <meta name="twitter:image" content="https://cohesifnegoce.fr/img/logo-cohesif-negoce.png">
+  <script src="/cohesif-lien.js" defer></script>
 </head>
 <body>
 
@@ -143,15 +144,17 @@
     <div class="quote-express">
       <h3>Devis express pour ce produit</h3>
       <p>Quatre champs, une réponse personnalisée sous 24h, sans engagement.</p>
-      <form data-quote-express-form onsubmit="event.preventDefault(); this.querySelector('[data-qe-confirm]').style.display='block'; this.querySelector('.qe-fields').style.display='none';">
+      <form data-quote-express-form action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead" method="POST" onsubmit="event.preventDefault(); var f=this, b=f.querySelector('button[type=submit]'), t=document.querySelector('h1'); f.querySelector('[name=produit]').value=t?t.textContent.trim():''; b.disabled=true; fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0; f.querySelector('[data-qe-confirm]').style.display='block'; f.querySelector('.qe-fields').style.display='none'; b.style.display='none';}).catch(function(){b.disabled=false; alert('L’envoi n’a pas fonctionné. Vérifiez votre e-mail ou téléphone et réessayez.');});">
+        <input type="hidden" name="produit" value="">
+        <input type="hidden" name="message" value="Devis express depuis une fiche produit">
         <div class="qe-fields full" style="display:contents;">
           <div class="field-group">
             <label for="qe-qty">Quantité souhaitée</label>
-            <input type="number" id="qe-qty" min="1" value="1" data-qe-qty required>
+            <input type="number" id="qe-qty" name="quantite" min="1" value="1" data-qe-qty required>
           </div>
           <div class="field-group">
             <label for="qe-delai">Délai souhaité</label>
-            <select id="qe-delai" required>
+            <select id="qe-delai" name="delai" required>
               <option value="">Sélectionner…</option>
               <option>Dès que possible</option>
               <option>Sous 1 semaine</option>
@@ -161,11 +164,11 @@
           </div>
           <div class="field-group">
             <label for="qe-ville">Ville / Code postal</label>
-            <input type="text" id="qe-ville" placeholder="Ex. Lyon, 69003" required>
+            <input type="text" id="qe-ville" name="ville" placeholder="Ex. Lyon, 69003" required>
           </div>
           <div class="field-group">
             <label for="qe-contact">Email ou téléphone</label>
-            <input type="text" id="qe-contact" placeholder="vous@exemple.fr ou 06 00 00 00 00" required>
+            <input type="text" id="qe-contact" name="contact" placeholder="vous@exemple.fr ou 06 00 00 00 00" required>
           </div>
         </div>
         <div class="full" style="margin-top:6px;">
