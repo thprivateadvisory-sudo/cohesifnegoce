@@ -364,6 +364,7 @@
       .leasing-modal-header h2 { font-size: 19px; }
     }
 </style>
+  <script src="/cohesif-lien.js" defer></script>
 </head>
 <body>
 
@@ -805,7 +806,8 @@
         <p>Un conseiller Cohesif Leasing vous contactera<br>sous 24h ouvrées pour étudier votre dossier.</p>
       </div>
 
-      <form id="leasing-form" action="https://formspree.io/f/mzdnndna" method="POST" onsubmit="handleLeasingForm(event)">
+      <form id="leasing-form" action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead" method="POST" onsubmit="handleLeasingForm(event)">
+          <input type="hidden" name="pole" value="leasing">
         <input type="hidden" name="_subject" value="Demande de financement | Cohesif Leasing (via Négoce)"/>
         <input type="hidden" name="source" value="Cohesif Négoce · Popup Leasing"/>
         <input type="hidden" name="montant_projet" id="l-hidden-amount" value="20 000 €"/>
